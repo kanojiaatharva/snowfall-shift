@@ -1,0 +1,6 @@
+{
+  "name": "Snowfall Shift",
+  "description": "A cozy 3D isometric snow-plowing game with neighborhood shifts, combo multipliers, truck upgrades, and procedural Web Audio synth sound effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    touch-action: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-sans);
+  letter-spacing: -0.015em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 8px rgba(42, 46, 72, 0.55);
+}
+
+/* Frosted-glass lofi surfaces: translucent slate-navy with thin luminous frost rim */
+.lofi-glass {
+  background: rgba(34, 40, 60, 0.72);
+  border: 1px solid rgba(238, 240, 245, 0.2);
+  box-shadow:
+    0 12px 32px rgba(48, 46, 74, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.lofi-glass-modal {
+  background: rgba(31, 37, 56, 0.82);
+  border: 1px solid rgba(238, 240, 245, 0.22);
+  box-shadow:
+    0 20px 48px rgba(44, 42, 68, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Enable real GPU backdrop blur when not on software WebGL */
+body:not([data-soft-gl='true']) .lofi-glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body:not([data-soft-gl='true']) .lofi-glass-modal {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Soft lavender-tinted vignette (never black) */
+.vignette-overlay {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(110, 106, 140, 0) 60%,
+    rgba(110, 106, 140, 0.14) 84%,
+    rgba(78, 76, 108, 0.32) 100%
+  );
+}
+
+/* Warm amber lofi slider */
+input[type='range'].cozy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(238, 240, 245, 0.2);
+  outline: none;
+}
+
+input[type='range'].cozy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8b96a;
+  border: 2px solid #262d44;
+  cursor: pointer;
+}
+
+input[type='range'].cozy-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8b96a;
+  border: 2px solid #262d44;
+  cursor: pointer;
+}
